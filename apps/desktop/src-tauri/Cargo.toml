@@ -1,0 +1,97 @@
+[workspace]
+members = ["crates/path-guard", "crates/index-core"]
+resolver = "2"
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+
+[workspace.dependencies]
+blake3 = "1"
+chrono = { version = "0.4", features = ["clock"] }
+encoding_rs = "0.8"
+fs2 = "0.4"
+getrandom = "0.2"
+ignore = "0.4"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
+notify = "6"
+open = "5"
+rusqlite = { version = "0.43", features = ["bundled-full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tempfile = "3"
+thiserror = "2"
+unicode-normalization = "0.1"
+yaml-rust2 = "0.13"
+zip = "2"
+
+[package]
+name = "labkit-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[lib]
+name = "labkit_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "labkit"
+path = "src/main.rs"
+
+[dependencies]
+labkit-index-core = { path = "crates/index-core" }
+labkit-path-guard = { path = "crates/path-guard" }
+base64 = "0.22"
+chrono.workspace = true
+encoding_rs.workspace = true
+fs2.workspace = true
+getrandom.workspace = true
+ignore.workspace = true
+image.workspace = true
+notify.workspace = true
+open.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-opener.workspace = true
+thiserror.workspace = true
+yaml-rust2.workspace = true
+zip.workspace = true
+uuid = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_System_Com",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_PropertiesSystem",
+  "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.55"
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dev-dependencies]
+labkit-index-core = { path = "crates/index-core" }
+labkit-path-guard = { path = "crates/path-guard" }
+tempfile.workspace = true
+serde_json.workspace = true
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

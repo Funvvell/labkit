@@ -1,0 +1,17 @@
+{
+  "name": "@labkit/ui",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "peerDependencies": {
+    "react": "^19.1.1",
+    "lucide-react": "^0.468.0"
+  }
+}

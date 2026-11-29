@@ -1,63 +1,20 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
+node_modules/
 dist/
-*.egg
-
-# Virtual environments
-venv/
-.venv/
-.venv*/
-env/
-
-# IDE
-.idea/
-.vscode/
-.trae/
-*.swp
-*.swo
-
-# OS
+dist-test/
+dist-web/
+dist-desktop/
+target/
+apps/desktop/src-tauri/gen/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.log
+.env
 .DS_Store
 Thumbs.db
-# 显卡驱动日志（本机 NVIDIA 组件偶发落在工作目录）
-NVIDIA Corporation/
-
-# PyInstaller
-*.spec.bak
-
-# Session files (user data)
-session.json
-
-# 全切片病理图像：单文件可达数百 MB，绝不入库
-*.sdpc
-*.sdpc.*
-
-# 其它 agent 工具的本地记忆目录
-.workbuddy/
-
-# Dotenv
-.env
-
-# Build
-build/
-node_modules/
-# 发布产物：由 .github/workflows/release.yml 在 CI 生成并上传 Release，不入库
+.tmp-*/
+*.tmp-*.zip
+*.bak-*
 LabKit-portable-win-x64.zip
-
-# Claude Code
-.agents/
-.claude/
-.playwright-mcp/
-docs/superpowers/
-
-# Screenshots
-test_card_screenshot.png
-_ui_preview_*.png
-
-# vendor 构建依赖（锁版见 tools/vendor-build/package-lock.json）
-tools/vendor-build/node_modules/
-
-# Git worktrees（本地多分支检出，不入库）
-.worktrees/
+LabKit-win-x64.exe

@@ -1,0 +1,5 @@
+# LabKit index ignore rules
+.git/
+node_modules/
+*.tmp
+~$*

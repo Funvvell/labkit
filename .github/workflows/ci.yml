@@ -1,51 +1,30 @@
 name: CI
-
-# 测试门禁：push main / 任意 PR 都跑，并被 pages.yml 与 release.yml 以 workflow_call 复用，
-# 保证「坏 main 不能直达 Pages 演示与安装包」。
-# 前端零构建，无需安装依赖；Rust 侧 rust-toolchain.toml 钉 stable-x86_64-pc-windows-msvc，故跑 windows。
-# SDPC 闭源 DLL 缺失不影响构建与测试（build.rs 只发 warning，相关测试不加载 DLL）。
 on:
   push:
-    branches: [main]
   pull_request:
-  workflow_call:
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  # 组名带 github.workflow：本文件既被 push 直触，也被 pages/release 以 workflow_call 复用
-  # （复用调用里 github.workflow 是调用方名字）。不带区分会让两条运行互撞 cancel-in-progress。
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  frontend:
-    name: Frontend tests (node:test)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-
-      - name: Run node:test suite
-        run: node --test tests/js/*.test.mjs
-
-  rust:
-    name: Rust tests (cargo)
+  desktop:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
         with:
-          workspaces: rust -> target
-
-      - name: cargo test
-        working-directory: rust
-        run: cargo test --locked
+          node-version: 24
+      - name: Enable pnpm
+        run: corepack enable
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Test
+        run: pnpm test
+      - name: Build web
+        run: pnpm build
+      - name: Rust format
+        run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
+      - name: Rust tests
+        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --workspace
+      - name: Rust clippy
+        run: cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --workspace --all-targets --all-features -- -D warnings

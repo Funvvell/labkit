@@ -1,6 +1,0 @@
-/target
-/out
-/gen
-/sdpc/WINDOWS/dll/*.dll
-*.log
-.DS_Store
