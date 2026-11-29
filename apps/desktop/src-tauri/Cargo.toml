@@ -30,7 +30,7 @@ tempfile = "3"
 thiserror = "2"
 unicode-normalization = "0.1"
 yaml-rust2 = "0.13"
-zip = "2"
+zip = "9"
 
 [package]
 name = "labkit-desktop"
