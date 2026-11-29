@@ -12,6 +12,6 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "vitest": "^3.2.4"
+    "vitest": "^4.1.11"
   }
 }
