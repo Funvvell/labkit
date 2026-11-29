@@ -1,4 +1,5 @@
 * text=auto eol=lf
+packages/vault-format/test/fixtures/project-crlf-bom.md -text
 *.png binary
 *.jpg binary
 *.jpeg binary
